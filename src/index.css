@@ -1,0 +1,622 @@
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  background: linear-gradient(135deg, #E8F4FD 0%, #F0F8FF 50%, #F8F0FF 100%);
+  min-height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Soft sky with depth */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at center top, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Atmospheric glow */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(232, 244, 253, 0.1) 0%, rgba(240, 248, 255, 0.05) 50%, transparent 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Subtle floating clouds with 3D depth */
+.cloud {
+  position: fixed;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.5) 100%);
+  border-radius: 120px;
+  box-shadow: 
+    0 6px 24px rgba(255, 255, 255, 0.2), 
+    0 3px 12px rgba(212, 230, 241, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  z-index: 3;
+  animation: float3D 40s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.25) 100%);
+  border-radius: 50%;
+  backdrop-filter: blur(3px);
+}
+
+/* Large clouds */
+.cloud1 {
+  width: 160px;
+  height: 80px;
+  top: 12%;
+  left: 8%;
+  animation-delay: 0s;
+  animation-duration: 60s;
+  z-index: 3;
+}
+
+.cloud1::before {
+  width: 90px;
+  height: 90px;
+  top: -45px;
+  left: 25px;
+}
+
+.cloud1::after {
+  width: 100px;
+  height: 100px;
+  top: -50px;
+  right: 30px;
+}
+
+.cloud2 {
+  width: 140px;
+  height: 70px;
+  top: 25%;
+  right: 10%;
+  animation-delay: 3s;
+  animation-duration: 60s;
+  z-index: 4;
+}
+
+.cloud2::before {
+  width: 80px;
+  height: 80px;
+  top: -40px;
+  left: 20px;
+}
+
+.cloud2::after {
+  width: 85px;
+  height: 85px;
+  top: -42px;
+  right: 25px;
+}
+
+.cloud3 {
+  width: 180px;
+  height: 90px;
+  top: 45%;
+  left: 15%;
+  animation-delay: 6s;
+  animation-duration: 60s;
+  z-index: 3;
+}
+
+.cloud3::before {
+  width: 100px;
+  height: 100px;
+  top: -50px;
+  left: 22px;
+}
+
+.cloud3::after {
+  width: 110px;
+  height: 110px;
+  top: -55px;
+  right: 28px;
+}
+
+.cloud4 {
+  width: 120px;
+  height: 60px;
+  top: 35%;
+  right: 20%;
+  animation-delay: 9s;
+  animation-duration: 60s;
+  z-index: 4;
+}
+
+.cloud4::before {
+  width: 70px;
+  height: 70px;
+  top: -35px;
+  left: 18px;
+}
+
+.cloud4::after {
+  width: 75px;
+  height: 75px;
+  top: -37px;
+  right: 20px;
+}
+
+.cloud5 {
+  width: 150px;
+  height: 75px;
+  top: 65%;
+  left: 10%;
+  animation-delay: 12s;
+  animation-duration: 60s;
+  z-index: 3;
+}
+
+.cloud5::before {
+  width: 85px;
+  height: 85px;
+  top: -42px;
+  left: 20px;
+}
+
+.cloud5::after {
+  width: 90px;
+  height: 90px;
+  top: -45px;
+  right: 22px;
+}
+
+.cloud6 {
+  width: 100px;
+  height: 50px;
+  top: 55%;
+  right: 8%;
+  animation-delay: 15s;
+  animation-duration: 60s;
+  z-index: 4;
+}
+
+.cloud6::before {
+  width: 60px;
+  height: 60px;
+  top: -30px;
+  left: 15px;
+}
+
+.cloud6::after {
+  width: 65px;
+  height: 65px;
+  top: -32px;
+  right: 18px;
+}
+
+.cloud7 {
+  width: 170px;
+  height: 85px;
+  top: 75%;
+  left: 18%;
+  animation-delay: 18s;
+  animation-duration: 60s;
+  z-index: 3;
+}
+
+.cloud7::before {
+  width: 95px;
+  height: 95px;
+  top: -47px;
+  left: 24px;
+}
+
+.cloud7::after {
+  width: 100px;
+  height: 100px;
+  top: -50px;
+  right: 26px;
+}
+
+.cloud8 {
+  width: 110px;
+  height: 55px;
+  top: 85%;
+  right: 15%;
+  animation-delay: 21s;
+  animation-duration: 60s;
+  z-index: 4;
+}
+
+.cloud8::before {
+  width: 65px;
+  height: 65px;
+  top: -32px;
+  left: 16px;
+}
+
+.cloud8::after {
+  width: 70px;
+  height: 70px;
+  top: -35px;
+  right: 18px;
+}
+
+/* Medium clouds */
+.cloud9 {
+  width: 90px;
+  height: 45px;
+  top: 18%;
+  left: 35%;
+  animation-delay: 1.5s;
+  animation-duration: 60s;
+  z-index: 3;
+}
+
+.cloud9::before {
+  width: 55px;
+  height: 55px;
+  top: -27px;
+  left: 14px;
+}
+
+.cloud9::after {
+  width: 60px;
+  height: 60px;
+  top: -30px;
+  right: 16px;
+}
+
+.cloud10 {
+  width: 80px;
+  height: 40px;
+  top: 38%;
+  left: 55%;
+  animation-delay: 4.5s;
+  animation-duration: 60s;
+  z-index: 4;
+}
+
+.cloud10::before {
+  width: 50px;
+  height: 50px;
+  top: -25px;
+  left: 12px;
+}
+
+.cloud10::after {
+  width: 55px;
+  height: 55px;
+  top: -27px;
+  right: 14px;
+}
+
+.cloud11 {
+  width: 70px;
+  height: 35px;
+  top: 68%;
+  left: 45%;
+  animation-delay: 7.5s;
+  animation-duration: 60s;
+  z-index: 3;
+}
+
+.cloud11::before {
+  width: 45px;
+  height: 45px;
+  top: -22px;
+  left: 10px;
+}
+
+.cloud11::after {
+  width: 50px;
+  height: 50px;
+  top: -25px;
+  right: 12px;
+}
+
+.cloud12 {
+  width: 95px;
+  height: 47px;
+  top: 78%;
+  left: 60%;
+  animation-delay: 10.5s;
+  animation-duration: 60s;
+  z-index: 4;
+}
+
+.cloud12::before {
+  width: 57px;
+  height: 57px;
+  top: -28px;
+  left: 14px;
+}
+
+.cloud12::after {
+  width: 62px;
+  height: 62px;
+  top: -31px;
+  right: 16px;
+}
+
+/* Additional clouds for continuous coverage */
+.cloud13 {
+  width: 130px;
+  height: 65px;
+  top: 15%;
+  left: 70%;
+  animation-delay: 13.5s;
+  animation-duration: 60s;
+  z-index: 3;
+}
+
+.cloud13::before {
+  width: 75px;
+  height: 75px;
+  top: -37px;
+  left: 19px;
+}
+
+.cloud13::after {
+  width: 80px;
+  height: 80px;
+  top: -40px;
+  right: 21px;
+}
+
+.cloud14 {
+  width: 85px;
+  height: 42px;
+  top: 32%;
+  left: 80%;
+  animation-delay: 16.5s;
+  animation-duration: 60s;
+  z-index: 4;
+}
+
+.cloud14::before {
+  width: 52px;
+  height: 52px;
+  top: -26px;
+  left: 13px;
+}
+
+.cloud14::after {
+  width: 57px;
+  height: 57px;
+  top: -28px;
+  right: 15px;
+}
+
+.cloud15 {
+  width: 110px;
+  height: 55px;
+  top: 58%;
+  left: 75%;
+  animation-delay: 19.5s;
+  animation-duration: 60s;
+  z-index: 3;
+}
+
+.cloud15::before {
+  width: 65px;
+  height: 65px;
+  top: -32px;
+  left: 17px;
+}
+
+.cloud15::after {
+  width: 70px;
+  height: 70px;
+  top: -35px;
+  right: 19px;
+}
+
+.cloud16 {
+  width: 75px;
+  height: 37px;
+  top: 72%;
+  left: 85%;
+  animation-delay: 22.5s;
+  animation-duration: 60s;
+  z-index: 4;
+}
+
+.cloud16::before {
+  width: 47px;
+  height: 47px;
+  top: -23px;
+  left: 11px;
+}
+
+.cloud16::after {
+  width: 52px;
+  height: 52px;
+  top: -26px;
+  right: 13px;
+}
+
+.cloud17 {
+  width: 140px;
+  height: 70px;
+  top: 22%;
+  left: 25%;
+  animation-delay: 25.5s;
+  animation-duration: 60s;
+  z-index: 3;
+}
+
+.cloud17::before {
+  width: 80px;
+  height: 80px;
+  top: -40px;
+  left: 20px;
+}
+
+.cloud17::after {
+  width: 85px;
+  height: 85px;
+  top: -42px;
+  right: 22px;
+}
+
+.cloud18 {
+  width: 95px;
+  height: 47px;
+  top: 48%;
+  left: 40%;
+  animation-delay: 28.5s;
+  animation-duration: 60s;
+  z-index: 4;
+}
+
+.cloud18::before {
+  width: 57px;
+  height: 57px;
+  top: -28px;
+  left: 14px;
+}
+
+.cloud18::after {
+  width: 62px;
+  height: 62px;
+  top: -31px;
+  right: 16px;
+}
+
+.cloud19 {
+  width: 120px;
+  height: 60px;
+  top: 68%;
+  left: 30%;
+  animation-delay: 31.5s;
+  animation-duration: 60s;
+  z-index: 3;
+}
+
+.cloud19::before {
+  width: 70px;
+  height: 70px;
+  top: -35px;
+  left: 18px;
+}
+
+.cloud19::after {
+  width: 75px;
+  height: 75px;
+  top: -37px;
+  right: 20px;
+}
+
+.cloud20 {
+  width: 80px;
+  height: 40px;
+  top: 82%;
+  left: 50%;
+  animation-delay: 34.5s;
+  animation-duration: 60s;
+  z-index: 4;
+}
+
+.cloud20::before {
+  width: 50px;
+  height: 50px;
+  top: -25px;
+  left: 12px;
+}
+
+.cloud20::after {
+  width: 55px;
+  height: 55px;
+  top: -27px;
+  right: 14px;
+}
+
+/* 3D floating animation with depth */
+@keyframes float3D {
+  0% {
+    transform: translateX(-100vw) translateY(0px) translateZ(0px) rotateX(0deg) rotateY(0deg);
+    opacity: 0;
+  }
+  5% {
+    transform: translateX(-80vw) translateY(-5px) translateZ(3px) rotateX(0.5deg) rotateY(0.3deg);
+    opacity: 0.4;
+  }
+  15% {
+    transform: translateX(-60vw) translateY(-10px) translateZ(8px) rotateX(1deg) rotateY(0.5deg);
+    opacity: 0.7;
+  }
+  30% {
+    transform: translateX(-40vw) translateY(-15px) translateZ(12px) rotateX(0.8deg) rotateY(-0.5deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateX(0vw) translateY(-20px) translateZ(15px) rotateX(0deg) rotateY(0deg);
+    opacity: 1;
+  }
+  70% {
+    transform: translateX(40vw) translateY(-15px) translateZ(12px) rotateX(-0.8deg) rotateY(0.5deg);
+    opacity: 0.9;
+  }
+  85% {
+    transform: translateX(60vw) translateY(-10px) translateZ(8px) rotateX(-1deg) rotateY(-0.5deg);
+    opacity: 0.7;
+  }
+  95% {
+    transform: translateX(80vw) translateY(-5px) translateZ(3px) rotateX(-0.5deg) rotateY(-0.3deg);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateX(100vw) translateY(0px) translateZ(0px) rotateX(0deg) rotateY(0deg);
+    opacity: 0;
+  }
+}
+
+/* Subtle cloud breathing effect */
+.cloud {
+  animation: float3D 60s linear infinite;
+}
+
+/* Remove the breathe animation as it conflicts with the main flow */
+
+/* Floating particle animation for balloon */
+@keyframes float-particle {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-20px) translateX(10px);
+    opacity: 0.8;
+  }
+}
+
+/* App container */
+#root {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+}
+
+/* Glassmorphism components */
+.glass {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px rgba(212, 230, 241, 0.1);
+}
